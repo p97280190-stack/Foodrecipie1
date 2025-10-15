@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Dark theme tokens (default) */
+  --background: oklch(0.17 0.02 260); /* deep charcoal */
+  --foreground: oklch(0.98 0 0); /* near-white */
+
+  /* primary brand: vibrant orange; accent: playful yellow */
+  --primary: oklch(0.75 0.18 50);
+  --primary-foreground: oklch(0.2 0.04 50);
+  --accent: oklch(0.88 0.16 95);
+  --accent-foreground: oklch(0.22 0.04 95);
+
+  /* neutrals */
+  --secondary: oklch(0.22 0.02 260);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.02 260);
+  --muted-foreground: oklch(0.8 0.02 260);
+
+  --destructive: oklch(0.5 0.18 28);
+  --destructive-foreground: oklch(0.8 0.05 28);
+
+  --border: oklch(0.28 0.02 260);
+  --input: var(--border);
+  --ring: oklch(0.56 0.04 260);
+
+  /* charts tuned to palette */
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.7 0.12 95); /* yellow */
+  --chart-3: oklch(0.64 0.1 210); /* cool blue accent */
+  --chart-4: oklch(0.58 0.1 280); /* violet accent */
+  --chart-5: oklch(0.55 0.1 150); /* green accent */
+
+  --radius: 0.625rem;
+
+  --sidebar: var(--secondary);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* brand blue/green tokens for Health page button styles */
+  --brand-blue: oklch(0.63 0.13 235); /* accessible blue for selection */
+  --brand-onblue: oklch(0.98 0 0); /* text on blue */
+  --brand-green: oklch(0.63 0.14 150); /* generate button green */
+  --brand-ongreen: oklch(0.12 0.03 150); /* text on green (dark text for contrast) */
+  --brand-green-dark: oklch(0.52 0.12 150); /* generating dark green */
+}
+
+/* keep .dark for compatibility, mirroring the same tokens (dark default) */
+.dark {
+  --background: oklch(0.17 0.02 260);
+  --foreground: oklch(0.98 0 0);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+
+  --primary: oklch(0.75 0.18 50);
+  --primary-foreground: oklch(0.2 0.04 50);
+
+  --secondary: oklch(0.22 0.02 260);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.02 260);
+  --muted-foreground: oklch(0.8 0.02 260);
+
+  --accent: oklch(0.88 0.16 95);
+  --accent-foreground: oklch(0.22 0.04 95);
+
+  --destructive: oklch(0.5 0.18 28);
+  --destructive-foreground: oklch(0.8 0.05 28);
+
+  --border: oklch(0.28 0.02 260);
+  --input: var(--border);
+  --ring: oklch(0.56 0.04 260);
+
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.7 0.12 95);
+  --chart-3: oklch(0.64 0.1 210);
+  --chart-4: oklch(0.58 0.1 280);
+  --chart-5: oklch(0.55 0.1 150);
+
+  --sidebar: oklch(0.19 0.02 260);
+  --sidebar-foreground: oklch(0.96 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* brand blue/green tokens for Health page button styles */
+  --brand-blue: oklch(0.63 0.13 235);
+  --brand-onblue: oklch(0.98 0 0);
+  --brand-green: oklch(0.63 0.14 150);
+  --brand-ongreen: oklch(0.12 0.03 150);
+  --brand-green-dark: oklch(0.52 0.12 150);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  /* map mono slot to Fredoka so we can style the tagline with a “cuter” font while keeping max 2 fonts */
+  --font-mono: var(--font-fredoka);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* motion utilities for fluid interactions */
+@layer utilities {
+  .fade-in-up {
+    animation: fade-in-up 600ms ease both;
+  }
+  .animate-float-slow {
+    animation: float 6s ease-in-out infinite;
+  }
+  .text-gradient-primary {
+    background-image: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .animate-page-intro {
+    animation: page-intro 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-hero-reveal {
+    animation: hero-reveal 700ms ease-out 120ms both;
+  }
+  /* gradient underline utility to pair with text-gradient-primary */
+  .underlined-gradient {
+    position: relative;
+  }
+  .underlined-gradient::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.35rem;
+    height: 3px;
+    background-image: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 9999px;
+  }
+  /* curved underline utility used by the tagline */
+  .curved-underline {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .curved-underline > svg {
+    width: 100%;
+    max-width: 520px;
+    height: 22px;
+    display: block;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes page-intro {
+  0% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
